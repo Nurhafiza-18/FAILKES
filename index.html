@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fail Kajian Kes - Dokumen Dinyahklasifikasikan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Courier Prime', monospace;
+            background: linear-gradient(45deg, #D2B48C 0%, #F3E5AB 50%, #DDD3A0 100%);
+            color: #2C1810;
+            line-height: 1.4;
+            min-height: 100vh;
+        }
+
+        .dossier-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .file-folder {
+            background: #F3E5AB;
+            border: 2px solid #8B4513;
+            border-radius: 0;
+            margin-bottom: 40px;
+            position: relative;
+            box-shadow: 
+                5px 5px 15px rgba(0, 0, 0, 0.3),
+                inset 0 0 50px rgba(139, 69, 19, 0.1);
+            transform: rotate(-0.5deg);
+            transition: all 0.3s ease;
+        }
+
+        .file-folder:nth-child(even) {
+            transform: rotate(0.3deg);
+        }
+
+        .file-folder:hover {
+            transform: rotate(0deg) scale(1.02);
+            z-index: 10;
+        }
+
+        .file-folder::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            width: 60px;
+            height: 20px;
+            background: #8B4513;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .file-folder::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            width: 30px;
+            height: 40px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path d="M5 5 L25 5 L25 35 L5 35 Z" fill="none" stroke="%23666" stroke-width="2"/><circle cx="15" cy="10" r="2" fill="%23666"/><circle cx="15" cy="30" r="2" fill="%23666"/></svg>');
+            opacity: 0.6;
+        }
+
+        .file-header {
+            background: linear-gradient(135deg, #8B0000, #A52A2A);
+            color: white;
+            padding: 15px 25px;
+            position: relative;
+            border-bottom: 3px solid #654321;
+        }
+
+        .file-number {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .file-subject {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .classification-stamp {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            background: #DC143C;
+            color: white;
+            padding: 8px 15px;
+            border: 3px solid #8B0000;
+            border-radius: 5px;
+            font-family: 'Special Elite', cursive;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transform: rotate(-15deg);
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .file-content {
+            padding: 30px;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #F3E5AB 0%, #F5E7AD 100%);
+            position: relative;
+        }
+
+        .file-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 24px,
+                    rgba(139, 69, 19, 0.1) 25px
+                );
+            pointer-events: none;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #8B0000;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.7);
+            border-left: 4px solid #DC143C;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mission-objective {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px dashed #8B4513;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .action-plan {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-left: 5px solid #8B0000;
+            margin: 15px 0;
+        }
+
+        .action-plan ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .action-plan li {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .action-plan li strong {
+            color: #8B0000;
+            text-decoration: underline;
+        }
+
+        .evidence-section {
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid #654321;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .evidence-visual {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #E6D3A3, #F0E68C);
+            border: 2px solid #8B4513;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #8B0000;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tactical-map {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 40%, #8B4513 2px, transparent 2px),
+                radial-gradient(circle at 60% 70%, #8B4513 2px, transparent 2px),
+                radial-gradient(circle at 80% 30%, #8B4513 2px, transparent 2px),
+                linear-gradient(135deg, #DEB887, #F4A460);
+        }
+
+        .map-arrows {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .arrow {
+            position: absolute;
+            width: 3px;
+            background: #DC143C;
+            transform-origin: bottom;
+        }
+
+        .arrow::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -4px;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 10px solid #DC143C;
+        }
+
+        .organizational-chart {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .org-box {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #8B4513;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #8B0000;
+        }
+
+        .handwritten-note {
+            position: absolute;
+            background: #FFFF99;
+            border: 1px solid #DDD;
+            padding: 10px;
+            font-family: 'Special Elite', cursive;
+            font-size: 0.8rem;
+            color: #333;
+            transform: rotate(-5deg);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .note-1 {
+            top: 20px;
+            right: 100px;
+        }
+
+        .note-2 {
+            bottom: 30px;
+            left: 50px;
+            transform: rotate(3deg);
+        }
+
+        .red-ink {
+            color: #DC143C;
+            font-weight: bold;
+        }
+
+        .navigation {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 5px;
+            font-family: 'Special Elite', cursive;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #A0522D, #8B4513);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .page-indicator {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.1rem;
+            color: #8B4513;
+            margin: 20px 0;
+        }
+
+        /* Main Landing Page Styles */
+        .main-landing {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-landing::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(220, 20, 60, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(139, 69, 19, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .landing-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .classified-banner {
+            background: linear-gradient(135deg, #DC143C, #B22222);
+            color: white;
+            padding: 15px 30px;
+            margin: 0 auto 40px;
+            max-width: 600px;
+            border: 3px solid #8B0000;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(220, 20, 60, 0.4);
+            transform: rotate(-1deg);
+        }
+
+        .banner-text {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        .banner-subtext {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        .main-title {
+            margin-bottom: 40px;
+        }
+
+        .title-line-1 {
+            font-family: 'Special Elite', cursive;
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .title-line-2 {
+            font-family: 'Special Elite', cursive;
+            font-size: 4rem;
+            font-weight: bold;
+            color: #FF6347;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .title-subtitle {
+            font-size: 1.3rem;
+            color: #E0E0E0;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .mission-brief {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .brief-header {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.4rem;
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .brief-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #F0F0F0;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .file-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 215, 0, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .file-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #FFD700;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.3);
+        }
+
+        .file-card:hover::before {
+            opacity: 1;
+        }
+
+        .file-number {
+            font-family: 'Special Elite', cursive;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .file-name {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .file-mission {
+            font-size: 1rem;
+            color: #E0E0E0;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .file-status {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-success { background: linear-gradient(135deg, #28A745, #20C997); color: white; }
+        .status-implemented { background: linear-gradient(135deg, #17A2B8, #6F42C1); color: white; }
+        .status-justice { background: linear-gradient(135deg, #28A745, #20C997); color: white; }
+        .status-intellectual { background: linear-gradient(135deg, #8A2BE2, #9932CC); color: white; }
+        .status-mission { background: linear-gradient(135deg, #FF4500, #FF6347); color: white; }
+        .status-completed { background: linear-gradient(135deg, #DC143C, #B22222); color: white; }
+        .status-law { background: linear-gradient(135deg, #CD7F32, #B8860B); color: white; }
+
+        .landing-footer {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .access-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+        }
+
+        .info-text {
+            font-family: 'Special Elite', cursive;
+            font-weight: bold;
+            color: #FFD700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Special Elite', cursive;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #FF4500, #FF6347);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #28A745, #20C997);
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .file-content {
+                padding: 20px;
+            }
+            
+            .file-subject {
+                font-size: 1.4rem;
+            }
+            
+            .evidence-visual {
+                height: 200px;
+                font-size: 2.5rem;
+            }
+            
+            .organizational-chart {
+                grid-template-columns: 1fr;
+            }
+
+            .title-line-1 {
+                font-size: 2.5rem;
+            }
+
+            .title-line-2 {
+                font-size: 3rem;
+            }
+
+            .files-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .access-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .action-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Landing Page -->
+    <div id="main-landing" class="main-landing">
+        <div class="landing-header">
+            <div class="classified-banner">
+                <div class="banner-text">DOKUMEN DINYAHKLASIFIKASIKAN</div>
+                <div class="banner-subtext">AKSES DIBENARKAN • TAHAP KESELAMATAN: TERBUKA</div>
+            </div>
+            
+            <div class="main-title">
+                <div class="title-line-1">FAIL KAJIAN KES</div>
+                <div class="title-line-2">KEPIMPINAN ISLAM</div>
+                <div class="title-subtitle">Analisis Strategik • 8 Tokoh Berpengaruh</div>
+            </div>
+            
+            <div class="mission-brief">
+                <div class="brief-header">📋 RINGKASAN MISI</div>
+                <div class="brief-content">
+                    Kajian mendalam terhadap strategi kepimpinan dan penyelesaian masalah oleh 8 tokoh Islam terpilih. 
+                    Setiap fail mengandungi analisis objektif misi, pelan tindakan, dan bukti dokumentasi.
+                </div>
+            </div>
+        </div>
+
+        <div class="files-grid">
+            <div class="file-card" onclick="goToSlide(1)">
+                <div class="file-number">001</div>
+                <div class="file-name">ABU BAKAR AS-SIDDIQ</div>
+                <div class="file-mission">Operasi Anti-Riddah</div>
+                <div class="file-status status-success">KESATUAN DIKEKALKAN</div>
+            </div>
+            
+            <div class="file-card" onclick="goToSlide(2)">
+                <div class="file-number">002</div>
+                <div class="file-name">UMAR AL-KHATTAB</div>
+                <div class="file-mission">Sistem Ad-Diwan</div>
+                <div class="file-status status-implemented">SISTEM DILAKSANAKAN</div>
+            </div>
+            
+            <div class="file-card" onclick="goToSlide(3)">
+                <div class="file-number">003</div>
+                <div class="file-name">UMAR BIN ABDUL AZIZ</div>
+                <div class="file-mission">Reformasi Cukai</div>
+                <div class="file-status status-justice">KEADILAN DIPULIHKAN</div>
+            </div>
+            
+            <div class="file-card" onclick="goToSlide(4)">
+                <div class="file-number">004</div>
+                <div class="file-name">HARUN AL-RASYID</div>
+                <div class="file-mission">Baitul Hikmah</div>
+                <div class="file-status status-intellectual">KEGEMILANGAN INTELEKTUAL</div>
+            </div>
+            
+            <div class="file-card" onclick="goToSlide(5)">
+                <div class="file-number">005</div>
+                <div class="file-name">MUHAMMAD AL-FATEH</div>
+                <div class="file-mission">Penaklukan Konstantinopel</div>
+                <div class="file-status status-mission">MISI TERCAPAI</div>
+            </div>
+            
+            <div class="file-card" onclick="goToSlide(6)">
+                <div class="file-number">006</div>
+                <div class="file-name">SALAHUDDIN AL-AYYUBI</div>
+                <div class="file-mission">Pembebasan Baitul Maqdis</div>
+                <div class="file-status status-completed">MISI SELESAI</div>
+            </div>
+            
+            <div class="file-card" onclick="goToSlide(7)">
+                <div class="file-number">007</div>
+                <div class="file-name">JALALUDDIN AKBAR</div>
+                <div class="file-mission">Sulh-e-Kul (Keamanan Sejagat)</div>
+                <div class="file-status" style="background: linear-gradient(135deg, #FF69B4, #FFD700); color: white;">KEHARMONIAN DICIPTA</div>
+            </div>
+            
+            <div class="file-card" onclick="goToSlide(8)">
+                <div class="file-number">008</div>
+                <div class="file-name">AURANGZEB ALAMGIR</div>
+                <div class="file-mission">Fatawa-e-Alamgiri</div>
+                <div class="file-status status-law">UNDANG-UNDANG DIMUKTAMADKAN</div>
+            </div>
+        </div>
+
+        <div class="landing-footer">
+            <div class="access-info">
+                <div class="info-item">
+                    <span class="info-icon">📁</span>
+                    <span class="info-text">8 FAIL TERSEDIA</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🔍</span>
+                    <span class="info-text">ANALISIS LENGKAP</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">📊</span>
+                    <span class="info-text">BUKTI DOKUMENTASI</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn primary" onclick="startPresentation()">
+                    🎬 MULA PERSEMBAHAN
+                </button>
+                <button class="action-btn secondary" onclick="showAllFiles()">
+                    📋 LIHAT SEMUA FAIL
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dossier-container">
+        <!-- File #001: Abu Bakar As-Siddiq -->
+        <div class="file-folder" id="file-001">
+            <div class="file-header">
+                <div class="file-number">FAIL NO: 001</div>
+                <div class="file-subject">ABU BAKAR AS-SIDDIQ</div>
+                <div class="classification-stamp">KESATUAN DIKEKALKAN</div>
+            </div>
+            
+            <div class="file-content">
+                <div class="handwritten-note note-1">
+                    <div class="red-ink">KRITIKAL!</div>
+                    <div>11 pasukan digerakkan serentak</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">🎯 OBJEKTIF MISI</div>
+                    <div class="mission-objective">
+                        Membendung dan mematahkan ancaman gerakan Ar-Riddah (pemberontakan murtad, enggan zakat, nabi palsu) yang mengancam untuk meruntuhkan negara Islam Madinah selepas kewafatan Nabi Muhammad SAW.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 PELAN TINDAKAN</div>
+                    <div class="action-plan">
+                        <ol>
+                            <li><strong>Fasa 1 (Diplomasi):</strong> Menghantar utusan untuk menasihati dan memberi amaran kepada golongan yang terlibat.</li>
+                            <li><strong>Fasa 2 (Tindakan Ketenteraan):</strong> Membentuk dan menggerakkan 11 batalion tentera secara serentak ke lokasi-lokasi strategik di seluruh Semenanjung Arab.</li>
+                            <li><strong>Fasa 3 (Penyatuan Semula):</strong> Menegakkan semula kedaulatan Islam dan undang-undang syariah di wilayah yang ditawan.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📊 LAMPIRAN BUKTI</div>
+                    <div class="evidence-section">
+                        <div class="evidence-visual">
+                            <div class="tactical-map">
+                                <div class="map-arrows">
+                                    <div class="arrow" style="left: 45%; top: 50%; height: 60px; transform: rotate(45deg);"></div>
+                                    <div class="arrow" style="left: 45%; top: 50%; height: 80px; transform: rotate(-30deg);"></div>
+                                    <div class="arrow" style="left: 45%; top: 50%; height: 70px; transform: rotate(15deg);"></div>
+                                    <div class="arrow" style="left: 45%; top: 50%; height: 90px; transform: rotate(-60deg);"></div>
+                                    <div class="arrow" style="left: 45%; top: 50%; height: 65px; transform: rotate(75deg);"></div>
+                                </div>
+                                <div style="position: absolute; bottom: 20px; left: 20px; background: rgba(255,255,255,0.9); padding: 10px; border: 2px solid #8B4513; font-size: 0.8rem;">
+                                    <div class="red-ink">● MADINAH (PUSAT KOMANDO)</div>
+                                    <div>→ 11 LALUAN SERANGAN</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #8B4513; margin-top: 10px;">
+                            <strong>PETA TAKTIKAL:</strong> Pergerakan 11 pasukan tentera dari Madinah ke sasaran strategik
+                        </div>
+                    </div>
+                </div>
+
+                <div class="handwritten-note note-2">
+                    <div>Hasil: <span class="red-ink">100% BERJAYA</span></div>
+                    <div>Kesatuan ummah dipulihkan</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- File #002: Umar Al-Khattab -->
+        <div class="file-folder" id="file-002" style="display: none;">
+            <div class="file-header">
+                <div class="file-number">FAIL NO: 002</div>
+                <div class="file-subject">UMAR AL-KHATTAB</div>
+                <div class="classification-stamp">SISTEM DILAKSANAKAN</div>
+            </div>
+            
+            <div class="file-content">
+                <div class="handwritten-note note-1">
+                    <div class="red-ink">REVOLUSI!</div>
+                    <div>Sistem gaji tetap pertama dalam sejarah</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">🎯 OBJEKTIF MISI</div>
+                    <div class="mission-objective">
+                        Mengatasi masalah pentadbiran yang tidak cekap dan tidak seragam berikutan perluasan wilayah empayar Islam yang pesat. Diperlukan satu sistem untuk mengurus sumber dan tenaga kerja dengan adil.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 PELAN TINDAKAN</div>
+                    <div class="action-plan">
+                        <ol>
+                            <li><strong>Analisis Data:</strong> Mengumpul maklumat lengkap mengenai semua tentera dan pegawai kerajaan.</li>
+                            <li><strong>Penubuhan Jabatan:</strong> Mencipta "Ad-Diwan" (Jabatan Perbendaharaan & Ketenteraan) sebagai pangkalan data pusat.</li>
+                            <li><strong>Pelaksanaan Sistem Gaji:</strong> Menetapkan gaji tetap untuk semua tentera dan pegawai berdasarkan senioriti dan perkhidmatan.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📊 LAMPIRAN BUKTI</div>
+                    <div class="evidence-section">
+                        <div class="evidence-visual">
+                            <div class="organizational-chart">
+                                <div class="org-box" style="grid-column: 1 / -1; background: #8B0000; color: white;">
+                                    AD-DIWAN<br>(JABATAN PUSAT)
+                                </div>
+                                <div class="org-box">
+                                    INPUT<br>📝<br>Data Tentera
+                                </div>
+                                <div class="org-box">
+                                    PROSES<br>⚙️<br>Pengiraan Gaji
+                                </div>
+                                <div class="org-box">
+                                    OUTPUT<br>💰<br>Agihan Gaji
+                                </div>
+                                <div class="org-box">
+                                    REKOD<br>📊<br>Senioriti
+                                </div>
+                                <div class="org-box">
+                                    SISTEM<br>🔄<br>Pemantauan
+                                </div>
+                                <div class="org-box">
+                                    HASIL<br>✅<br>Kebajikan
+                                </div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #8B4513; margin-top: 10px;">
+                            <strong>BLUEPRINT SISTEM:</strong> Struktur organisasi Ad-Diwan dan aliran proses pentadbiran
+                        </div>
+                    </div>
+                </div>
+
+                <div class="handwritten-note note-2">
+                    <div>Impak: <span class="red-ink">REVOLUSIONER</span></div>
+                    <div>Model untuk pentadbiran moden</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- File #003: Umar bin Abdul Aziz -->
+        <div class="file-folder" id="file-003" style="display: none;">
+            <div class="file-header">
+                <div class="file-number">FAIL NO: 003</div>
+                <div class="file-subject">UMAR BIN ABDUL AZIZ</div>
+                <div class="classification-stamp" style="background: #228B22;">KEADILAN DIPULIHKAN</div>
+            </div>
+            
+            <div class="file-content">
+                <div class="handwritten-note note-1">
+                    <div class="red-ink">REFORMASI!</div>
+                    <div>Cukai tidak adil dimansuhkan</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">🎯 OBJEKTIF MISI</div>
+                    <div class="mission-objective">
+                        Memulihkan kepercayaan rakyat dan kestabilan ekonomi negara yang terjejas akibat amalan cukai yang tidak adil (kutipan jizyah daripada mualaf) dan perbelanjaan mewah kerajaan.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 PELAN TINDAKAN</div>
+                    <div class="action-plan">
+                        <ol>
+                            <li><strong>Arahan Eksekutif:</strong> Mengeluarkan arahan tegas untuk memansuhkan kutipan jizyah ke atas semua orang bukan Islam yang telah memeluk Islam.</li>
+                            <li><strong>Audit Perbelanjaan:</strong> Membatalkan semua upacara rasmi yang membazir dan mengembalikan harta kerajaan yang disalahgunakan.</li>
+                            <li><strong>Peningkatan Kebajikan:</strong> Menaikkan gaji buruh untuk meningkatkan taraf hidup dan mengurangkan risiko rasuah.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📊 LAMPIRAN BUKTI</div>
+                    <div class="evidence-section">
+                        <div class="evidence-visual">
+                            <div style="position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #F0E68C, #DAA520); display: flex;">
+                                <!-- SEBELUM Section -->
+                                <div style="flex: 1; padding: 20px; border-right: 3px solid #8B4513;">
+                                    <div style="text-align: center; margin-bottom: 20px;">
+                                        <div class="red-ink" style="font-size: 1.2rem; font-weight: bold;">SEBELUM</div>
+                                        <div style="font-size: 0.9rem; color: #8B4513;">Era Kemewahan & Ketidakadilan</div>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                                        <div style="font-size: 3rem;">😔</div>
+                                        <div style="background: rgba(255,255,255,0.8); padding: 10px; border-radius: 5px; font-size: 0.8rem; text-align: center;">
+                                            <div>💸 Cukai Jizyah pada Mualaf</div>
+                                            <div>👑 Perbelanjaan Mewah</div>
+                                            <div>📉 Ekonomi Tertekan</div>
+                                        </div>
+                                        <div style="font-size: 2rem;">⬇️</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- SELEPAS Section -->
+                                <div style="flex: 1; padding: 20px;">
+                                    <div style="text-align: center; margin-bottom: 20px;">
+                                        <div style="color: #228B22; font-size: 1.2rem; font-weight: bold;">SELEPAS</div>
+                                        <div style="font-size: 0.9rem; color: #8B4513;">Era Keadilan & Kemakmuran</div>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                                        <div style="font-size: 3rem;">😊</div>
+                                        <div style="background: rgba(255,255,255,0.8); padding: 10px; border-radius: 5px; font-size: 0.8rem; text-align: center;">
+                                            <div>✅ Jizyah Dimansuhkan</div>
+                                            <div>💰 Baitulmal Penuh</div>
+                                            <div>📈 Ekonomi Pulih</div>
+                                        </div>
+                                        <div style="font-size: 2rem;">⬆️</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Central Arrow -->
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #228B22; color: white; padding: 15px; border-radius: 50%; font-size: 2rem; box-shadow: 0 4px 8px rgba(0,0,0,0.3);">
+                                    ➡️
+                                </div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #8B4513; margin-top: 10px;">
+                            <strong>INFOGRAFIK SEBELUM & SELEPAS:</strong> Transformasi ekonomi dan sosial di bawah kepimpinan Umar bin Abdul Aziz
+                        </div>
+                    </div>
+                </div>
+
+                <div class="handwritten-note note-2">
+                    <div>Hasil: <span class="red-ink">KEMAKMURAN RAKYAT</span></div>
+                    <div>Baitulmal tidak cukup penerima zakat!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- File #004: Harun Al-Rasyid -->
+        <div class="file-folder" id="file-004" style="display: none;">
+            <div class="file-header">
+                <div class="file-number">FAIL NO: 004</div>
+                <div class="file-subject">HARUN AL-RASYID</div>
+                <div class="classification-stamp" style="background: #8A2BE2;">KEGEMILANGAN INTELEKTUAL</div>
+            </div>
+            
+            <div class="file-content">
+                <div class="handwritten-note note-1">
+                    <div class="red-ink">REVOLUSI ILMU!</div>
+                    <div>Baitul Hikmah - Pusat dunia</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">🎯 OBJEKTIF MISI</div>
+                    <div class="mission-objective">
+                        Mengatasi risiko stagnasi ilmu dan memanfaatkan khazanah pengetahuan dari Parsi, Yunani, dan India. Misi adalah untuk mengubah Baghdad daripada pusat pentadbiran menjadi pusat intelektual terulung di dunia.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 PELAN TINDAKAN</div>
+                    <div class="action-plan">
+                        <ol>
+                            <li><strong>Penubuhan Pusat Ilmu:</strong> Menubuhkan institusi agung "Baitul Hikmah" (Rumah Kebijaksanaan) sebagai pusat penyelidikan dan terjemahan.</li>
+                            <li><strong>Perolehan Global:</strong> Membiayai ekspedisi untuk mengumpul manuskrip-manuskrip agung dari seluruh dunia.</li>
+                            <li><strong>Pengumpulan Cendekiawan:</strong> Menarik dan memberi naungan kepada para sarjana terkemuka tanpa mengira bangsa atau agama.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📊 LAMPIRAN BUKTI</div>
+                    <div class="evidence-section">
+                        <div class="evidence-visual">
+                            <div style="position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #E6E6FA, #DDA0DD); display: flex; align-items: center; justify-content: center;">
+                                <!-- Input Scrolls -->
+                                <div style="position: absolute; left: 20px; top: 30px;">
+                                    <div style="background: #F5DEB3; border: 2px solid #8B4513; padding: 8px; margin: 5px; border-radius: 15px; font-size: 0.7rem; text-align: center; transform: rotate(-10deg);">
+                                        📜 Yunani<br>Φιλοσοφία
+                                    </div>
+                                    <div style="background: #F5DEB3; border: 2px solid #8B4513; padding: 8px; margin: 5px; border-radius: 15px; font-size: 0.7rem; text-align: center; transform: rotate(5deg);">
+                                        📜 Parsi<br>زرتشت
+                                    </div>
+                                    <div style="background: #F5DEB3; border: 2px solid #8B4513; padding: 8px; margin: 5px; border-radius: 15px; font-size: 0.7rem; text-align: center; transform: rotate(-5deg);">
+                                        📜 India<br>गणित
+                                    </div>
+                                </div>
+                                
+                                <!-- Central Funnel -->
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                    <div style="background: #8A2BE2; color: white; padding: 20px; border-radius: 10px; text-align: center; font-weight: bold; font-size: 1rem; box-shadow: 0 4px 8px rgba(0,0,0,0.3);">
+                                        🏛️<br>BAITUL<br>HIKMAH
+                                    </div>
+                                    <div style="width: 0; height: 0; border-left: 30px solid transparent; border-right: 30px solid transparent; border-top: 20px solid #8A2BE2; margin: 0 auto;"></div>
+                                </div>
+                                
+                                <!-- Output Books -->
+                                <div style="position: absolute; right: 20px; bottom: 30px;">
+                                    <div style="background: #FFD700; border: 2px solid #B8860B; padding: 8px; margin: 5px; border-radius: 5px; font-size: 0.7rem; text-align: center; transform: rotate(8deg);">
+                                        📚 ALGEBRA<br>الجبر
+                                    </div>
+                                    <div style="background: #FFD700; border: 2px solid #B8860B; padding: 8px; margin: 5px; border-radius: 5px; font-size: 0.7rem; text-align: center; transform: rotate(-3deg);">
+                                        📚 PERUBATAN<br>الطب
+                                    </div>
+                                    <div style="background: #FFD700; border: 2px solid #B8860B; padding: 8px; margin: 5px; border-radius: 5px; font-size: 0.7rem; text-align: center; transform: rotate(6deg);">
+                                        📚 ASTRONOMI<br>الفلك
+                                    </div>
+                                </div>
+                                
+                                <!-- Flow Arrows -->
+                                <div style="position: absolute; top: 50%; left: 25%; transform: translateY(-50%); font-size: 2rem; color: #8A2BE2;">→</div>
+                                <div style="position: absolute; top: 50%; right: 25%; transform: translateY(-50%); font-size: 2rem; color: #8A2BE2;">→</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #8B4513; margin-top: 10px;">
+                            <strong>BLUEPRINT ALIRAN ILMU:</strong> Transformasi pengetahuan global melalui Baitul Hikmah Baghdad
+                        </div>
+                    </div>
+                </div>
+
+                <div class="handwritten-note note-2">
+                    <div>Legasi: <span class="red-ink">ZAMAN KEEMASAN</span></div>
+                    <div>Asas sains moden</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- File #005: Muhammad Al-Fateh -->
+        <div class="file-folder" id="file-005" style="display: none;">
+            <div class="file-header">
+                <div class="file-number">FAIL NO: 005</div>
+                <div class="file-subject">MUHAMMAD AL-FATEH</div>
+                <div class="classification-stamp" style="background: #FF4500;">MISI TERCAPAI</div>
+            </div>
+            
+            <div class="file-content">
+                <div class="handwritten-note note-1">
+                    <div class="red-ink">MUSTAHIL JADI KENYATAAN!</div>
+                    <div>1000 tahun pertahanan runtuh</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">🎯 OBJEKTIF MISI</div>
+                    <div class="mission-objective">
+                        Menawan kota Konstantinopel yang dianggap mustahil untuk ditembusi, yang telah menggagalkan puluhan kempen ketenteraan sebelumnya, sekaligus memenuhi Bisyarah (khabar gembira) Nabi Muhammad SAW.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 PELAN TINDAKAN</div>
+                    <div class="action-plan">
+                        <ol>
+                            <li><strong>Inovasi Teknologi:</strong> Mengarahkan pembinaan meriam gergasi ("Meriam Urban") yang mampu meruntuhkan Tembok Theodosian.</li>
+                            <li><strong>Strategi Luar Jangka:</strong> Memintas rantai pertahanan laut dengan mengangkut 70 buah kapal melalui darat untuk masuk ke Teluk Golden Horn.</li>
+                            <li><strong>Kepungan Total:</strong> Melancarkan serangan serentak dari darat dan laut untuk memecahkan pertahanan musuh.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📊 LAMPIRAN BUKTI</div>
+                    <div class="evidence-section">
+                        <div class="evidence-visual">
+                            <div style="position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #F4A460, #CD853F);">
+                                <!-- City Walls -->
+                                <div style="position: absolute; top: 20px; right: 20px; width: 120px; height: 200px; background: #696969; border: 3px solid #2F4F4F; border-radius: 10px;">
+                                    <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #8B0000; color: white; padding: 5px; border-radius: 3px; font-size: 0.6rem; text-align: center;">
+                                        KONSTANTINOPEL<br>🏰
+                                    </div>
+                                    <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 0.7rem; text-align: center; color: white;">
+                                        Tembok<br>Theodosian
+                                    </div>
+                                </div>
+                                
+                                <!-- Land Route for Ships -->
+                                <div style="position: absolute; top: 50px; left: 20px; width: 200px;">
+                                    <div style="border: 2px dashed #8B0000; padding: 10px; background: rgba(255,255,255,0.8); border-radius: 5px;">
+                                        <div class="red-ink" style="font-size: 0.8rem; font-weight: bold; margin-bottom: 5px;">LALUAN KAPAL DARAT</div>
+                                        <div style="font-size: 0.7rem;">Mustahil, Tetapi Dilaksanakan</div>
+                                        <div style="margin: 10px 0; display: flex; align-items: center; gap: 5px;">
+                                            <span style="font-size: 1.2rem;">🚢</span>
+                                            <span style="font-size: 1rem;">→</span>
+                                            <span style="font-size: 1.2rem;">🏔️</span>
+                                            <span style="font-size: 1rem;">→</span>
+                                            <span style="font-size: 1.2rem;">🌊</span>
+                                        </div>
+                                        <div style="font-size: 0.6rem; color: #8B4513;">70 kapal diangkut melalui Bukit Galata</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Attack Arrows -->
+                                <div style="position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%);">
+                                    <div style="background: #FF4500; color: white; padding: 15px; border-radius: 50%; font-size: 2rem; box-shadow: 0 4px 8px rgba(0,0,0,0.3);">
+                                        💥
+                                    </div>
+                                    <div style="font-size: 0.8rem; text-align: center; margin-top: 5px; font-weight: bold; color: #8B0000;">
+                                        MERIAM URBAN
+                                    </div>
+                                </div>
+                                
+                                <!-- Strategic Arrows -->
+                                <div style="position: absolute; top: 120px; left: 160px; width: 80px; height: 3px; background: #DC143C; transform: rotate(15deg);"></div>
+                                <div style="position: absolute; top: 120px; left: 240px; width: 0; height: 0; border-left: 10px solid #DC143C; border-top: 5px solid transparent; border-bottom: 5px solid transparent;"></div>
+                                
+                                <div style="position: absolute; bottom: 120px; left: 160px; width: 80px; height: 3px; background: #DC143C; transform: rotate(-15deg);"></div>
+                                <div style="position: absolute; bottom: 120px; left: 240px; width: 0; height: 0; border-left: 10px solid #DC143C; border-top: 5px solid transparent; border-bottom: 5px solid transparent;"></div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #8B4513; margin-top: 10px;">
+                            <strong>PETA TAKTIKAL:</strong> Strategi pengangkutan kapal darat dan serangan serentak ke Konstantinopel
+                        </div>
+                    </div>
+                </div>
+
+                <div class="handwritten-note note-2">
+                    <div>Hasil: <span class="red-ink">BISYARAH TERCAPAI</span></div>
+                    <div>Empayar Uthmaniyyah mencapai puncak</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- File #006: Salahuddin Al-Ayyubi -->
+        <div class="file-folder" id="file-006" style="display: none;">
+            <div class="file-header">
+                <div class="file-number">FAIL NO: 006</div>
+                <div class="file-subject">SALAHUDDIN AL-AYYUBI</div>
+                <div class="classification-stamp">MISI SELESAI</div>
+            </div>
+            
+            <div class="file-content">
+                <div class="handwritten-note note-1">
+                    <div class="red-ink">BERSEJARAH!</div>
+                    <div>88 tahun pendudukan berakhir</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">🎯 OBJEKTIF MISI</div>
+                    <div class="mission-objective">
+                        Membebaskan Baitul Maqdis daripada pendudukan Tentera Salib yang telah berlangsung selama 88 tahun (1099-1187M). Operasi mesti dilaksanakan dengan strategi ketenteraan yang bijak sambil mengekalkan prinsip akhlak Islam.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 PELAN TINDAKAN</div>
+                    <div class="action-plan">
+                        <ol>
+                            <li><strong>Penyatuan Pasukan:</strong> Menggabungkan tentera dari Mesir dan Syria di bawah satu komando bersatu.</li>
+                            <li><strong>Strategi Pengepungan:</strong> Melaksanakan pengepungan sistematik dengan memotong bekalan makanan dan air.</li>
+                            <li><strong>Diplomasi Bermaruah:</strong> Menawarkan syarat penyerahan yang adil kepada penduduk Kristian.</li>
+                            <li><strong>Pelaksanaan Akhlak:</strong> Memastikan tiada pembunuhan beramai-ramai seperti yang dilakukan Tentera Salib pada 1099M.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📊 LAMPIRAN BUKTI</div>
+                    <div class="evidence-section">
+                        <div class="evidence-visual">
+                            <div style="position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #DAA520, #B8860B);">
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 6rem;">🕌</div>
+                                <div style="position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.9); padding: 15px; border: 2px solid #8B4513; font-size: 0.8rem;">
+                                    <div class="red-ink"><strong>SEBELUM (1099M):</strong></div>
+                                    <div>❌ Pembunuhan beramai-ramai</div>
+                                    <div>❌ Rampasan harta</div>
+                                    <div>❌ Pengusiran paksa</div>
+                                </div>
+                                <div style="position: absolute; bottom: 20px; right: 20px; background: rgba(255,255,255,0.9); padding: 15px; border: 2px solid #8B4513; font-size: 0.8rem;">
+                                    <div class="red-ink"><strong>SELEPAS (1187M):</strong></div>
+                                    <div>✅ Amnesti umum</div>
+                                    <div>✅ Perlindungan harta</div>
+                                    <div>✅ Keluar dengan selamat</div>
+                                </div>
+                                <div style="position: absolute; top: 50%; right: 10px; background: #DC143C; color: white; padding: 10px; border-radius: 50%; font-size: 2rem; transform: translateY(-50%);">⚔️</div>
+                                <div style="position: absolute; top: 50%; left: 10px; background: #228B22; color: white; padding: 10px; border-radius: 50%; font-size: 2rem; transform: translateY(-50%);">🕊️</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #8B4513; margin-top: 10px;">
+                            <strong>ANALISIS PERBANDINGAN:</strong> Kontras antara pendekatan Tentera Salib (1099M) vs Salahuddin (1187M)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="handwritten-note note-2">
+                    <div>Legasi: <span class="red-ink">AKHLAK & KEMENANGAN</span></div>
+                    <div>Diiktiraf musuh sendiri</div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- File #007: Jalaluddin Akbar -->
+        <div class="file-folder" id="file-007" style="display: none;">
+            <div class="file-header">
+                <div class="file-number">FAIL NO: 007</div>
+                <div class="file-subject">JALALUDDIN AKBAR</div>
+                <div class="classification-stamp" style="background: linear-gradient(135deg, #FF69B4, #FFD700); color: white;">KEHARMONIAN DICIPTA</div>
+            </div>
+            
+            <div class="file-content">
+                <div class="handwritten-note note-1">
+                    <div class="red-ink">REVOLUSI SOSIAL!</div>
+                    <div>Jizyah dimansuhkan untuk semua</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">🎯 OBJEKTIF MISI</div>
+                    <div class="mission-objective">
+                        Mentadbir dan menyatukan sebuah empayar yang sangat majmuk dengan populasi majoriti bukan Islam. Mengatasi ancaman perpecahan kaum dan agama yang berterusan.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 PELAN TINDAKAN</div>
+                    <div class="action-plan">
+                        <ol>
+                            <li><strong>Reformasi Cukai:</strong> Memansuhkan "cukai jizyah" yang dikenakan ke atas rakyat bukan Islam.</li>
+                            <li><strong>Dialog Antara Agama:</strong> Menubuhkan "Ibadat Khana" (Dewan Ibadat) di mana para ulama dari pelbagai agama boleh berbincang dan berdebat secara terbuka.</li>
+                            <li><strong>Falsafah Negara:</strong> Memperkenalkan dan melaksanakan dasar "Sulh-e-Kul" (Keamanan Sejagat) sebagai teras pentadbiran negara.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📊 LAMPIRAN BUKTI</div>
+                    <div class="evidence-section">
+                        <div class="evidence-visual">
+                            <div style="position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #FFE4E1, #FFF8DC); display: flex; align-items: center; justify-content: center;">
+                                <!-- Central Circle - Sulh-e-Kul -->
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #FF69B4, #FFD700); color: white; width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: bold; font-size: 0.9rem; box-shadow: 0 6px 20px rgba(0,0,0,0.3); border: 4px solid white;">
+                                    <div>
+                                        <div style="font-size: 1.5rem; margin-bottom: 5px;">🕊️</div>
+                                        <div>SULH-E-KUL</div>
+                                        <div style="font-size: 0.7rem; margin-top: 3px;">Keamanan Sejagat</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Hindu Temple (Top Left) -->
+                                <div style="position: absolute; top: 20%; left: 20%; background: #FF8C00; color: white; padding: 15px; border-radius: 10px; text-align: center; font-size: 0.8rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                                    <div style="font-size: 2rem; margin-bottom: 5px;">🛕</div>
+                                    <div>KUIL HINDU</div>
+                                    <div style="font-size: 0.6rem; margin-top: 3px;">Dharma</div>
+                                </div>
+                                
+                                <!-- Mosque (Top Right) -->
+                                <div style="position: absolute; top: 20%; right: 20%; background: #228B22; color: white; padding: 15px; border-radius: 10px; text-align: center; font-size: 0.8rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                                    <div style="font-size: 2rem; margin-bottom: 5px;">🕌</div>
+                                    <div>MASJID</div>
+                                    <div style="font-size: 0.6rem; margin-top: 3px;">Islam</div>
+                                </div>
+                                
+                                <!-- Church (Bottom Left) -->
+                                <div style="position: absolute; bottom: 20%; left: 20%; background: #8B0000; color: white; padding: 15px; border-radius: 10px; text-align: center; font-size: 0.8rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                                    <div style="font-size: 2rem; margin-bottom: 5px;">⛪</div>
+                                    <div>GEREJA</div>
+                                    <div style="font-size: 0.6rem; margin-top: 3px;">Kristian</div>
+                                </div>
+                                
+                                <!-- Government Office (Bottom Right) -->
+                                <div style="position: absolute; bottom: 20%; right: 20%; background: #4B0082; color: white; padding: 15px; border-radius: 10px; text-align: center; font-size: 0.8rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                                    <div style="font-size: 2rem; margin-bottom: 5px;">🏛️</div>
+                                    <div>KERAJAAN</div>
+                                    <div style="font-size: 0.6rem; margin-top: 3px;">Pentadbiran</div>
+                                </div>
+                                
+                                <!-- Connecting Lines -->
+                                <!-- Top Left to Center -->
+                                <div style="position: absolute; top: 35%; left: 35%; width: 80px; height: 3px; background: linear-gradient(45deg, #FF8C00, #FF69B4); transform: rotate(45deg); transform-origin: left;"></div>
+                                
+                                <!-- Top Right to Center -->
+                                <div style="position: absolute; top: 35%; right: 35%; width: 80px; height: 3px; background: linear-gradient(-45deg, #228B22, #FF69B4); transform: rotate(-45deg); transform-origin: right;"></div>
+                                
+                                <!-- Bottom Left to Center -->
+                                <div style="position: absolute; bottom: 35%; left: 35%; width: 80px; height: 3px; background: linear-gradient(-45deg, #8B0000, #FFD700); transform: rotate(-45deg); transform-origin: left;"></div>
+                                
+                                <!-- Bottom Right to Center -->
+                                <div style="position: absolute; bottom: 35%; right: 35%; width: 80px; height: 3px; background: linear-gradient(45deg, #4B0082, #FFD700); transform: rotate(45deg); transform-origin: right;"></div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #8B4513; margin-top: 10px;">
+                            <strong>BLUEPRINT PERPADUAN:</strong> Falsafah Sulh-e-Kul menghubungkan semua agama dan institusi dalam keharmonian
+                        </div>
+                    </div>
+                </div>
+
+                <div class="handwritten-note note-2">
+                    <div>Legasi: <span class="red-ink">TOLERANSI AGAMA</span></div>
+                    <div>Model kepimpinan majmuk</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- File #008: Aurangzeb Alamgir -->
+        <div class="file-folder" id="file-008" style="display: none;">
+            <div class="file-header">
+                <div class="file-number">FAIL NO: 008</div>
+                <div class="file-subject">AURANGZEB ALAMGIR</div>
+                <div class="classification-stamp" style="background: #CD7F32;">UNDANG-UNDANG DIMUKTAMADKAN</div>
+            </div>
+            
+            <div class="file-content">
+                <div class="handwritten-note note-1">
+                    <div class="red-ink">PROJEK MEGA!</div>
+                    <div>Ratusan ulama, ribuan fatwa</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">🎯 OBJEKTIF MISI</div>
+                    <div class="mission-objective">
+                        Menyeragamkan sistem perundangan Syariah di seluruh Empayar Mughal yang luas, yang sebelum ini bergantung pada pelbagai tafsiran dan fatwa yang tidak konsisten.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 PELAN TINDAKAN</div>
+                    <div class="action-plan">
+                        <ol>
+                            <li><strong>Suruhanjaya Diraja:</strong> Menubuhkan suruhanjaya yang terdiri daripada ratusan ulama terkemuka dari mazhab Hanafi.</li>
+                            <li><strong>Projek Kompilasi Mega:</strong> Mengarahkan mereka untuk mengumpul, menyemak, dan menyusun ribuan fatwa dan keputusan undang-undang.</li>
+                            <li><strong>Penerbitan Rasmi:</strong> Membukukan hasil kerja tersebut dalam satu kompilasi gergasi berjilid-jilid yang dikenali sebagai "Fatawa-e-Alamgiri".</li>
+                            <li><strong>Pelaksanaan:</strong> Menjadikan Fatawa-e-Alamgiri sebagai rujukan perundangan rasmi untuk semua hakim di seluruh empayar.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📊 LAMPIRAN BUKTI</div>
+                    <div class="evidence-section">
+                        <div class="evidence-visual">
+                            <div style="position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #F5DEB3, #DEB887);">
+                                <!-- SEBELUM Section (Left) -->
+                                <div style="position: absolute; left: 20px; top: 30px; width: 200px;">
+                                    <div style="text-align: center; margin-bottom: 15px;">
+                                        <div class="red-ink" style="font-size: 1.1rem; font-weight: bold;">SEBELUM</div>
+                                        <div style="font-size: 0.8rem; color: #8B4513;">Huru-hara Perundangan</div>
+                                    </div>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
+                                        <div style="background: #FFFF99; border: 1px solid #DDD; padding: 8px; border-radius: 3px; font-size: 0.6rem; transform: rotate(-15deg);">📜 Fatwa A</div>
+                                        <div style="background: #FFFF99; border: 1px solid #DDD; padding: 8px; border-radius: 3px; font-size: 0.6rem; transform: rotate(10deg);">📜 Fatwa B</div>
+                                        <div style="background: #FFFF99; border: 1px solid #DDD; padding: 8px; border-radius: 3px; font-size: 0.6rem; transform: rotate(-5deg);">📜 Fatwa C</div>
+                                        <div style="background: #FFFF99; border: 1px solid #DDD; padding: 8px; border-radius: 3px; font-size: 0.6rem; transform: rotate(20deg);">📜 Fatwa D</div>
+                                        <div style="background: #FFFF99; border: 1px solid #DDD; padding: 8px; border-radius: 3px; font-size: 0.6rem; transform: rotate(-10deg);">📜 Fatwa E</div>
+                                        <div style="background: #FFFF99; border: 1px solid #DDD; padding: 8px; border-radius: 3px; font-size: 0.6rem; transform: rotate(8deg);">📜 Fatwa F</div>
+                                    </div>
+                                    <div style="text-align: center; margin-top: 10px; font-size: 0.7rem; color: #8B0000;">
+                                        FATWA PELBAGAI<br>Tidak Konsisten
+                                    </div>
+                                </div>
+                                
+                                <!-- Central Processing Box -->
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #CD7F32; color: white; padding: 20px; border-radius: 10px; text-align: center; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                                    <div style="font-size: 1.5rem; margin-bottom: 10px;">⚖️</div>
+                                    <div style="font-size: 1rem;">PROJEK<br>ALAMGIRI</div>
+                                    <div style="font-size: 0.7rem; margin-top: 5px;">Ratusan Ulama<br>Ribuan Fatwa</div>
+                                </div>
+                                
+                                <!-- SELEPAS Section (Right) -->
+                                <div style="position: absolute; right: 20px; bottom: 30px; width: 200px;">
+                                    <div style="text-align: center; margin-bottom: 15px;">
+                                        <div style="color: #228B22; font-size: 1.1rem; font-weight: bold;">SELEPAS</div>
+                                        <div style="font-size: 0.8rem; color: #8B4513;">Susunan Sistematik</div>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                        <div style="background: #228B22; color: white; padding: 10px; border-radius: 5px; font-size: 0.7rem; text-align: center; width: 120px;">
+                                            📚 JILID 1<br>Ibadat
+                                        </div>
+                                        <div style="background: #228B22; color: white; padding: 10px; border-radius: 5px; font-size: 0.7rem; text-align: center; width: 120px;">
+                                            📚 JILID 2<br>Muamalat
+                                        </div>
+                                        <div style="background: #228B22; color: white; padding: 10px; border-radius: 5px; font-size: 0.7rem; text-align: center; width: 120px;">
+                                            📚 JILID 3<br>Jinayat
+                                        </div>
+                                    </div>
+                                    <div style="text-align: center; margin-top: 10px; font-size: 0.7rem; color: #228B22; font-weight: bold;">
+                                        FATAWA-E-ALAMGIRI<br>Rujukan Rasmi
+                                    </div>
+                                </div>
+                                
+                                <!-- Flow Arrows -->
+                                <div style="position: absolute; top: 50%; left: 30%; transform: translateY(-50%); font-size: 2rem; color: #CD7F32;">→</div>
+                                <div style="position: absolute; top: 50%; right: 30%; transform: translateY(-50%); font-size: 2rem; color: #CD7F32;">→</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #8B4513; margin-top: 10px;">
+                            <strong>PROSES "DARI HURU-HARA KE SUSUNAN":</strong> Transformasi sistem perundangan Empayar Mughal
+                        </div>
+                    </div>
+                </div>
+
+                <div class="handwritten-note note-2">
+                    <div>Legasi: <span class="red-ink">RUJUKAN ABADI</span></div>
+                    <div>Digunakan hingga hari ini</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <div class="page-indicator">
+                <span id="current-page">HALAMAN UTAMA</span>
+            </div>
+            <button class="nav-btn" id="start-btn" onclick="startPresentation()" style="background: linear-gradient(135deg, #FF4500, #FF6347); margin-right: 20px;">🎬 Mula Persembahan</button>
+            <button class="nav-btn" id="main-view-btn" onclick="showMainLanding()" style="background: linear-gradient(135deg, #228B22, #32CD32); margin-right: 20px;">🏠 Halaman Utama</button>
+            <button class="nav-btn" id="prev-btn" onclick="previousSlide()" disabled>← Slide Sebelumnya</button>
+            <button class="nav-btn" id="next-btn" onclick="nextSlide()">Slide Seterusnya →</button>
+        </div>
+    </div>
+
+    <!-- End Slide -->
+    <div id="end-slide" style="display: none; min-height: 100vh; background: linear-gradient(135deg, #2C3E50, #34495E); color: white; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px;">
+        <div style="max-width: 800px;">
+            <div style="font-size: 6rem; margin-bottom: 30px;">🎯</div>
+            <h1 style="font-family: 'Special Elite', cursive; font-size: 3.5rem; margin-bottom: 30px; text-shadow: 3px 3px 6px rgba(0,0,0,0.5);">
+                TAMAT
+            </h1>
+            <div style="font-size: 1.8rem; margin-bottom: 40px; line-height: 1.6;">
+                <div style="color: #F39C12; font-weight: bold; margin-bottom: 20px;">
+                    ✅ 8 KAJIAN KES KEPIMPINAN ISLAM SELESAI
+                </div>
+                <div style="font-size: 1.3rem; color: #BDC3C7; margin-bottom: 30px;">
+                    Daripada Abu Bakar As-Siddiq hingga Aurangzeb Alamgir
+                </div>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin: 40px 0; border: 2px solid rgba(255,255,255,0.2);">
+                <div style="font-size: 1.4rem; color: #E74C3C; font-weight: bold; margin-bottom: 15px;">
+                    🔑 INTIPATI UTAMA
+                </div>
+                <div style="font-size: 1.1rem; line-height: 1.8; color: #ECF0F1;">
+                    Setiap pemimpin menghadapi cabaran unik dan menyelesaikannya dengan<br>
+                    <span style="color: #F1C40F; font-weight: bold;">STRATEGI INOVATIF</span> • 
+                    <span style="color: #E67E22; font-weight: bold;">KEADILAN SOSIAL</span> • 
+                    <span style="color: #9B59B6; font-weight: bold;">KEBIJAKSANAAN</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px;">
+                <button onclick="showMainLanding()" style="background: linear-gradient(135deg, #27AE60, #2ECC71); color: white; border: none; padding: 20px 40px; font-size: 1.3rem; border-radius: 10px; cursor: pointer; font-family: 'Special Elite', cursive; font-weight: bold; box-shadow: 0 6px 15px rgba(0,0,0,0.3); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                    🏠 Kembali ke Halaman Utama
+                </button>
+            </div>
+
+            <div style="margin-top: 40px; font-size: 0.9rem; color: #95A5A6; font-style: italic;">
+                Terima kasih kerana mengikuti persembahan ini 🙏
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0; // 0 = main view, 1-8 = character slides, 9 = end slide
+        const totalSlides = 9;
+
+        function showSlide(slideNumber) {
+            // Hide main landing, dossier container, and end slide
+            document.getElementById('main-landing').style.display = slideNumber === -1 ? 'block' : 'none';
+            document.querySelector('.dossier-container').style.display = slideNumber === 0 ? 'block' : 'none';
+            
+            if (slideNumber === -1) {
+                // Show main landing page
+                document.querySelector('.dossier-container').style.display = 'none';
+                document.getElementById('end-slide').style.display = 'none';
+                
+                // Update navigation
+                document.getElementById('current-page').textContent = 'HALAMAN UTAMA';
+                document.getElementById('prev-btn').style.display = 'none';
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('main-view-btn').style.display = 'none';
+                document.getElementById('start-btn').style.display = 'none';
+            } else if (slideNumber === 0) {
+                // Show all files view
+                for (let i = 1; i <= 8; i++) {
+                    const fileId = `file-00${i}`;
+                    document.getElementById(fileId).style.display = 'block';
+                }
+                document.getElementById('end-slide').style.display = 'none';
+                
+                // Update navigation
+                document.getElementById('current-page').textContent = 'SEMUA FAIL';
+                document.getElementById('prev-btn').style.display = 'inline-block';
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('main-view-btn').style.display = 'none';
+                document.getElementById('start-btn').style.display = 'inline-block';
+                
+                document.getElementById('prev-btn').disabled = false;
+            } else if (slideNumber <= 8) {
+                // Show individual character slide
+                document.querySelector('.dossier-container').style.display = 'block';
+                for (let i = 1; i <= 8; i++) {
+                    const fileId = `file-00${i}`;
+                    document.getElementById(fileId).style.display = i === slideNumber ? 'block' : 'none';
+                }
+                document.getElementById('end-slide').style.display = 'none';
+                
+                // Update navigation
+                document.getElementById('current-page').textContent = `${slideNumber}`;
+                document.getElementById('prev-btn').style.display = 'inline-block';
+                document.getElementById('next-btn').style.display = 'inline-block';
+                document.getElementById('main-view-btn').style.display = 'inline-block';
+                document.getElementById('start-btn').style.display = 'none';
+                
+                document.getElementById('prev-btn').disabled = slideNumber === 1;
+                document.getElementById('next-btn').disabled = false;
+            } else if (slideNumber === 9) {
+                // Show end slide
+                document.querySelector('.dossier-container').style.display = 'none';
+                for (let i = 1; i <= 8; i++) {
+                    const fileId = `file-00${i}`;
+                    document.getElementById(fileId).style.display = 'none';
+                }
+                document.getElementById('end-slide').style.display = 'block';
+                
+                // Update navigation
+                document.getElementById('current-page').textContent = 'TAMAT';
+                document.getElementById('prev-btn').style.display = 'inline-block';
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('main-view-btn').style.display = 'none';
+                document.getElementById('start-btn').style.display = 'none';
+                
+                document.getElementById('prev-btn').disabled = false;
+            }
+        }
+
+        function showMainLanding() {
+            currentSlide = -1;
+            showSlide(-1);
+        }
+
+        function showAllFiles() {
+            currentSlide = 0;
+            showSlide(0);
+        }
+
+        function showMainView() {
+            currentSlide = 0;
+            showSlide(0);
+        }
+
+        function startPresentation() {
+            currentSlide = 1;
+            showSlide(1);
+        }
+
+        function goToSlide(slideNumber) {
+            currentSlide = slideNumber;
+            showSlide(slideNumber);
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            } else if (currentSlide === 0) {
+                currentSlide = -1;
+                showSlide(currentSlide);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            switch(e.key) {
+                case 'ArrowLeft':
+                    previousSlide();
+                    break;
+                case 'ArrowRight':
+                    nextSlide();
+                    break;
+                case 'Home':
+                    showMainView();
+                    break;
+            }
+        });
+
+        // Add click animation and navigation to files
+        document.querySelectorAll('.file-folder').forEach((folder, index) => {
+            folder.addEventListener('click', (e) => {
+                if (!e.target.closest('.nav-btn')) {
+                    // Click animation
+                    folder.style.transform = folder.style.transform.includes('scale') ? 
+                        folder.style.transform.replace(/scale\([^)]*\)/, '') : 
+                        folder.style.transform + ' scale(0.98)';
+                    
+                    setTimeout(() => {
+                        folder.style.transform = folder.style.transform.replace(/scale\([^)]*\)/, '');
+                        
+                        // Navigate to specific slide if in main view
+                        if (currentSlide === 0) {
+                            currentSlide = index + 1;
+                            showSlide(currentSlide);
+                        }
+                    }, 150);
+                }
+            });
+        });
+
+        // Initialize with main landing page
+        showMainLanding();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'988d7207a6e13c47',t:'MTc1OTUwNTA1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
